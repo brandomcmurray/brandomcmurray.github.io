@@ -167,7 +167,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .card input.ly{border:0;background:transparent;color:inherit;font:inherit;font-size:.82rem;text-align:center;border-radius:0;cursor:text;padding:0 2px}.card input.ly:focus{outline:2px solid var(--play);outline-offset:-2px;border-radius:6px;background:var(--bg)}
 .barl{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
 .card .ln{font-size:1rem}.card .ly{font-size:.82rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:0 2px}
-.card:has(+ .card.ph){z-index:1}   /* the last note card's solid right edge sits over the placeholder's dashed left edge */
+.card:not(.ph):has(+ .card.ph){z-index:1}   /* the last note card's solid right edge sits over the placeholder's dashed left edge */
 .card.be{border-right:3px solid var(--mute)}.card.hear{cursor:pointer}.card.hear:hover,.card.hear:focus-visible{border-color:var(--play);box-shadow:0 0 0 2px var(--play)}
 .card.playing,.card.hear:hover,.card.hear:focus-visible{z-index:2}   /* sit above the neighbour that overlaps by 1px, so the ring shows on every side */
 .card.be.playing{border-right-color:var(--play)}
@@ -304,6 +304,8 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 .lr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
 .lr>div:first-child{min-width:0;overflow-wrap:anywhere}.lr .s{display:block;font-size:.78rem;color:var(--mute)}.lr .bs{display:flex;gap:6px;flex:none}
 #ld .bk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+footer.cp{text-align:center;color:var(--mute);font-size:.8rem;padding:18px 12px 24px}
+@media print{footer.cp{display:none}}
 </style>
 </head>
 <body>
@@ -314,6 +316,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}
 <h2>Convert to…</h2>
 <section id="D"><div id="Dh"></div><div id="Dt"></div></section>
 </main>
+<footer class="cp">&copy; 2026 Brandon McMurray. All rights reserved.</footer>
 <dialog id="busy" aria-live="polite" aria-label="Working"><span class="spin" aria-hidden="true"></span><span id="busyT"></span></dialog>
 <dialog id="cu" class="cud" aria-labelledby="cuT"></dialog>
 <dialog id="im" class="cud" aria-labelledby="imH"><h3 id="imH">Import a tune</h3>
@@ -1925,7 +1928,7 @@ if(!LINK)loadAutosave();
 /* ---------- About dialog: pictures built from the tool's own markup, animated only while it is open ---------- */
 const AB={t:[]};
 const abT=(f,ms)=>{AB.t.push(setTimeout(f,ms))};
-const abStop=()=>{AB.t.forEach(clearTimeout);AB.t=[];AB.head=0};
+const abStop=()=>{AB.t.forEach(clearTimeout);AB.t=[];AB.head=0;document.querySelectorAll('#ab .abhot').forEach(e=>e.classList.remove('abhot'))};   // also clears any highlight frozen mid-animation
 const abReduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const abFit=(t,m)=>{const o={m},x=convert([o],t,0,0,false).res.get(o);return x.x?null:x};
 const abCard=(n,h,d,cls='')=>`<div class="card${cls?' '+cls:''}"><span class="nt">${n}</span><span class="hl">${h}</span><span class="dr ${d?d[0]:''}">${d?GL[d]:'&nbsp;'}</span></div>`;
